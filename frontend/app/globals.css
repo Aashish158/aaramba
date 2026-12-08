@@ -1,0 +1,1016 @@
+@import "tailwindcss";
+
+/* Class-based dark mode — toggled by @lacspace/theme's <ThemeProvider>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic color tokens → Tailwind utilities */
+@theme inline {
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent-to);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* =========================================================
+   ANNOUNCEMENT BAR
+   ========================================================= */
+
+.announcement-bar {
+  width: 100%;
+  background: #FBB601;
+  color: #020304;
+}
+
+.announcement-inner {
+  position: relative;
+  width: 100%;
+  max-width: 72rem;
+  min-height: 40px;
+  margin: 0 auto;
+  padding: 0 3rem 0 1.5rem;
+
+  display: flex;
+  align-items: center;
+}
+
+.announcement-content {
+  width: 100%;
+  min-height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5rem;
+
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+}
+
+.announcement-left,
+.announcement-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.announcement-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.announcement-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.announcement-link {
+  color: #020304;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition:
+    opacity 0.2s ease,
+    text-decoration 0.2s ease;
+}
+
+.announcement-link:hover {
+  opacity: 0.65;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.announcement-divider {
+  width: 1px;
+  height: 14px;
+  flex-shrink: 0;
+  background: rgb(2 3 4 / 25%);
+}
+
+.announcement-close {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 24px;
+  height: 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  background: transparent;
+
+  color: #020304;
+  font-size: 1.25rem;
+  line-height: 1;
+
+  cursor: pointer;
+  opacity: 0.55;
+
+  transition: opacity 0.2s ease;
+}
+
+.announcement-close:hover {
+  opacity: 1;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .announcement-content {
+    gap: 1rem;
+  }
+
+  .announcement-left,
+  .announcement-right {
+    gap: 0.7rem;
+  }
+
+  .announcement-inner {
+    padding-left: 1rem;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+  .announcement-inner {
+    padding: 0 2.5rem 0 1rem;
+  }
+
+  .announcement-content {
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 1rem;
+
+    scrollbar-width: none;
+  }
+
+  .announcement-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .announcement-left,
+  .announcement-right {
+    flex-shrink: 0;
+  }
+
+  .announcement-item,
+  .announcement-link {
+    font-size: 0.7rem;
+  }
+}
+/* =========================================================
+   ARAMBHA COURIER — LIGHT THEME
+   ========================================================= */
+
+:root {
+  /* =========================
+     ARAMBHA BRAND COLORS
+     ========================= */
+
+  --accent-from: #FBB601;
+  --accent-to: #FBB601;
+
+  /* Dark text on yellow */
+  --on-accent: #020304;
+
+  /* =========================
+     LIGHT THEME
+     ========================= */
+
+  --bg: #FFFFFF;
+  --fg: #211814;
+
+  --muted: #66615B;
+  --faint: #8A8580;
+
+  /* Soft warm surfaces */
+  --surface: rgb(251 182 1 / 0.035);
+  --panel: rgb(251 182 1 / 0.08);
+  --hairline: rgb(33 24 20 / 0.10);
+
+  /* =========================
+     SHADOWS
+     ========================= */
+
+  --shadow-sm:
+    0 1px 2px rgb(33 24 20 / 0.05),
+    0 1px 1px rgb(33 24 20 / 0.03);
+
+  --shadow:
+    0 4px 12px -2px rgb(33 24 20 / 0.08),
+    0 2px 6px -2px rgb(33 24 20 / 0.05);
+
+  --shadow-lg:
+    0 24px 48px -12px rgb(33 24 20 / 0.14),
+    0 8px 20px -8px rgb(33 24 20 / 0.08);
+
+  --glow:
+    0 0 0 1px rgb(251 182 1 / 0.15);
+
+  /* =========================
+     BORDER RADIUS
+     ========================= */
+
+  --radius: 1rem;
+  --radius-lg: 1.5rem;
+}
+
+
+/* =========================================================
+   ARAMBHA COURIER — DARK THEME
+   ========================================================= */
+
+.dark {
+  --on-accent: #020304;
+
+  --bg: #090807;
+  --fg: #F7F4EE;
+
+  --muted: rgb(247 244 238 / 0.68);
+  --faint: rgb(247 244 238 / 0.42);
+
+  --surface: rgb(255 255 255 / 0.035);
+  --panel: rgb(255 255 255 / 0.07);
+  --hairline: rgb(255 255 255 / 0.09);
+
+  --shadow-sm:
+    0 1px 2px rgb(0 0 0 / 0.4);
+
+  --shadow:
+    0 8px 24px -6px rgb(0 0 0 / 0.5);
+
+  --shadow-lg:
+    0 32px 64px -16px rgb(0 0 0 / 0.65),
+    0 12px 28px -12px rgb(0 0 0 / 0.5);
+
+  --glow:
+    0 0 0 1px rgb(251 182 1 / 0.18);
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+/* In @layer base so Tailwind v4 border-color utilities (border-accent, border-white/20…) can override it. */
+@layer base {
+  * {
+    border-color: var(--hairline);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  font-feature-settings:
+    "cv02",
+    "cv03",
+    "cv04",
+    "cv11";
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+
+/* =========================================================
+   TYPOGRAPHY
+   ========================================================= */
+
+h1,
+h2,
+h3,
+.display {
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h1,
+.display {
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+.text-display {
+  font-size: clamp(2.6rem, 6.5vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.text-hero {
+  font-size: clamp(2.2rem, 5.5vw, 3.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+
+/* =========================================================
+   SELECTION / SCROLLBAR / FOCUS
+   ========================================================= */
+
+::selection {
+  background: #FBB601;
+  color: #020304;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--panel);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--hairline);
+}
+
+:focus-visible {
+  outline: 2px solid #FBB601;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+
+/* =========================================================
+   SKIP LINK
+   ========================================================= */
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+
+  padding: 10px 16px;
+  border-radius: 10px;
+
+  background: var(--accent-to);
+  color: var(--on-accent);
+
+  font-weight: 600;
+  text-decoration: none;
+
+  transform: translateY(-160%);
+  transition: transform 0.18s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
+
+#main:focus {
+  outline: none;
+}
+
+
+/* =========================================================
+   ARAMBHA GRADIENT TEXT
+   ========================================================= */
+
+.gradient-text {
+  background: linear-gradient(
+    115deg,
+    #E5A600,
+    #FBB601
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-bg {
+  background: linear-gradient(
+    115deg,
+    #E5A600 0%,
+    #FBB601 100%
+  );
+}
+
+.on-accent {
+  color: var(--on-accent);
+}
+
+
+/* =========================================================
+   ACCENT GLOW
+   ========================================================= */
+
+.accent-glow {
+  box-shadow:
+    0 8px 32px -8px
+    color-mix(
+      in oklab,
+      var(--accent-to) 55%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   APP BACKGROUND
+   ========================================================= */
+
+.bg-app {
+  background: var(--bg);
+}
+
+
+/* =========================================================
+   FROSTED GLASS
+   ========================================================= */
+
+.glass {
+  background:
+    color-mix(
+      in oklab,
+      var(--bg) 72%,
+      transparent
+    );
+
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+
+  border: 1px solid var(--hairline);
+}
+
+
+/* =========================================================
+   CARDS
+   ========================================================= */
+
+.card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--hairline);
+
+  background: var(--surface);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform 0.4s var(--ease-out-expo),
+    box-shadow 0.4s var(--ease-out-expo),
+    border-color 0.4s var(--ease-out-expo);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: var(--shadow-lg);
+
+  border-color:
+    color-mix(
+      in oklab,
+      var(--accent-to) 40%,
+      var(--hairline)
+    );
+}
+
+
+/* =========================================================
+   GRADIENT BORDER
+   ========================================================= */
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  padding: 1px;
+
+  background:
+    linear-gradient(
+      140deg,
+      color-mix(
+        in oklab,
+        var(--accent-from) 60%,
+        transparent
+      ),
+      transparent 45%
+    );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   BACKGROUND PATTERNS
+   ========================================================= */
+
+.grid-bg {
+  background-image:
+    linear-gradient(
+      var(--hairline) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--hairline) 1px,
+      transparent 1px
+    );
+
+  background-size: 56px 56px;
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 30%,
+      transparent 75%
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 30%,
+      transparent 75%
+    );
+}
+
+.dot-bg {
+  background-image:
+    radial-gradient(
+      var(--hairline) 1px,
+      transparent 1px
+    );
+
+  background-size: 22px 22px;
+
+  -webkit-mask-image:
+    radial-gradient(
+      ellipse 60% 50% at 50% 40%,
+      #000 20%,
+      transparent 70%
+    );
+
+  mask-image:
+    radial-gradient(
+      ellipse 60% 50% at 50% 40%,
+      #000 20%,
+      transparent 70%
+    );
+}
+
+
+/* =========================================================
+   PROGRESS BAR
+   ========================================================= */
+
+@keyframes loadbar {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(340%);
+  }
+}
+
+
+/* =========================================================
+   AMBIENT MOTION
+   ========================================================= */
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform:
+      translate3d(0, 0, 0)
+      scale(1);
+  }
+
+  33% {
+    transform:
+      translate3d(4%, -3%, 0)
+      scale(1.06);
+  }
+
+  66% {
+    transform:
+      translate3d(-3%, 3%, 0)
+      scale(0.96);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform:
+      translateX(-120%)
+      skewX(-16deg);
+  }
+
+  60%,
+  100% {
+    transform:
+      translateX(320%)
+      skewX(-16deg);
+  }
+}
+
+
+/* =========================================================
+   ANIMATION UTILITIES
+   ========================================================= */
+
+.animate-floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+.animate-floaty-slow {
+  animation: floaty 9s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift 22s ease-in-out infinite;
+}
+
+.animate-drift-slow {
+  animation: drift 30s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 30s linear infinite;
+}
+
+
+/* =========================================================
+   ANIMATED ARAMBHA GRADIENT TEXT
+   ========================================================= */
+
+.gradient-text-animated {
+  background:
+    linear-gradient(
+      115deg,
+      #E5A600,
+      #FBB601,
+      #E5A600
+    );
+
+  background-size: 200% 200%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+
+  animation:
+    gradient-pan 6s ease infinite;
+}
+
+
+/* =========================================================
+   MARQUEE
+   ========================================================= */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+
+  animation:
+    marquee-x 40s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+
+/* =========================================================
+   DRAW ANIMATION
+   ========================================================= */
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-draw {
+  stroke-dasharray: 2000;
+  stroke-dashoffset: 2000;
+
+  animation:
+    draw 1.8s var(--ease-out-expo) forwards;
+}
+
+
+/* =========================================================
+   MARQUEE MASK
+   ========================================================= */
+
+.marquee-mask {
+  -webkit-mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+
+  mask-image:
+    linear-gradient(
+      90deg,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+}
+
+
+/* =========================================================
+   SHIMMER CTA
+   ========================================================= */
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 40%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgb(255 255 255 / 0.45),
+      transparent
+    );
+
+  animation:
+    shimmer-sweep
+    4.5s
+    var(--ease-out-expo)
+    infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SECTION ENTRANCE ANIMATION
+   ========================================================= */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main > section {
+  animation:
+    rise
+    0.7s
+    var(--ease-out-expo)
+    both;
+}
+
+main > section:nth-of-type(2) {
+  animation-delay: 0.06s;
+}
+
+main > section:nth-of-type(3) {
+  animation-delay: 0.12s;
+}
+
+main > section:nth-of-type(4) {
+  animation-delay: 0.16s;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .shimmer::after {
+    display: none;
+  }
+}
+
+/* =========================================================
+   AARAMBHA COURIER — HOMEPAGE TOKENS & HELPERS
+   Built on the existing semantic variables (--fg, --muted, --hairline,
+   --accent-to …). Only the courier-specific extras are added here.
+   ========================================================= */
+
+:root {
+  --ink: #080D12;          /* header / footer / vendor panel (dark in BOTH themes) */
+  --ink-2: #111A22;
+  --hero-bg: #FFF6DD;      /* warm cream behind the hero */
+  --hero-bg-2: #FFFFFF;
+  --sky-1: #CFE0EC;
+  --sky-2: #F6EBD2;
+}
+
+.dark {
+  --hero-bg: #17130A;
+  --hero-bg-2: #090807;
+  --sky-1: #3A4A5A;
+  --sky-2: #4A3F28;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+}
+
+/* Shared page gutter used by every homepage section */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+  @media (min-width: 1024px) { .wrap { padding-inline: 2rem; } }
+}
+
+/* Hero backdrop: warm cream, curved bottom edge */
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 85% 20%, color-mix(in oklab, var(--accent-to) 14%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+}
+
+/* Blend the illustration into the hero on large screens */
+@media (min-width: 1024px) {
+  .hero-art-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 34%);
+  }
+}
+@media (max-width: 1023px) {
+  .hero-art-mask {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  }
+}
+
+/* Subtle dotted "world map" texture for dark panels */
+.map-dots {
+  background-image: radial-gradient(rgb(255 255 255 / 0.14) 1.1px, transparent 1.3px);
+  background-size: 14px 14px;
+  -webkit-mask-image: radial-gradient(70% 90% at 78% 40%, #000, transparent 75%);
+  mask-image: radial-gradient(70% 90% at 78% 40%, #000, transparent 75%);
+}
+
+/* Visible keyboard focus on every interactive homepage element */
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent-to);
+  outline-offset: 2px;
+}
+
+/* Nav underline animation */
+.nav-underline { position: relative; }
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: var(--accent-to);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out-expo);
+}
+.nav-underline:hover::after,
+.nav-underline[aria-current="page"]::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-underline::after { transition: none; }
+}
